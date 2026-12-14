@@ -6,9 +6,9 @@
 > **Development target:** QEMU ARM64 (`qemuarm64`)  
 > **Planned physical target:** Raspberry Pi 4, 64-bit (`raspberrypi4-64`)
 
-[Project Schedule](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Schedule) ·
-[Source repository](https://github.com/Rishabh-1803/aeld-final-project) ·
-[Issue tracker](https://github.com/Rishabh-1803/aeld-final-project/issues)
+[Project Schedule](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule) ·
+[Source repository](https://github.com/Rishabh-1803/Morse-Mouse) ·
+[Issue tracker](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
 ---
 
@@ -77,7 +77,7 @@ flowchart LR
 - The current development machine is `MACHINE = "qemuarm64"`.
 - The planned physical build machine is `MACHINE = "raspberrypi4-64"` using the Raspberry Pi BSP layer.
 
-Pinned source revisions are recorded in [`manifest/source-pins.md`](https://github.com/Rishabh-1803/aeld-final-project/blob/main/manifest/source-pins.md). The current verified QEMU baseline uses Poky Scarthgap 5.0.21. The QEMU integration gate is complete. Raspberry Pi production and development images are built and offline-verified; physical boot and receiver tests remain pending.
+Pinned source revisions are recorded in [`manifest/source-pins.md`](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/manifest/source-pins.md). The current verified QEMU baseline uses Poky Scarthgap 5.0.21. The QEMU integration gate is complete. Raspberry Pi production and development images are built and offline-verified; physical boot and receiver tests remain pending.
 
 ## Hardware Platform
 
@@ -168,7 +168,7 @@ The project uses upstream Yocto, OpenEmbedded, Linux kernel, QEMU and BSP source
 ### Project implementation repository
 
 **MorseMouse source, Yocto layer, tests, configuration and documentation:**  
-https://github.com/Rishabh-1803/aeld-final-project
+https://github.com/Rishabh-1803/Morse-Mouse
 
 The same repository contains the project-specific application and kernel implementation as well as the `meta-morse-mouse` Yocto layer. This is the project source repository; the upstream Yocto/Poky build-system source is maintained separately at [yoctoproject/poky](https://github.com/yoctoproject/poky). A separate application-only repository is not currently planned.
 
@@ -207,7 +207,7 @@ This is an **individual project**.
 
 The shared project schedule, sprint milestones, assigned student issues, blockers and issue-level Definitions of Done are maintained here:
 
-**[MorseMouse — Project Schedule](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Schedule)**
+**[MorseMouse — Project Schedule](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule)**
 
 The schedule page is the source of truth for Sprint 1, Sprint 2 and Sprint 3 tracking.
 
@@ -216,8 +216,8 @@ The schedule page is the source of truth for Sprint 1, Sprint 2 and Sprint 3 tra
 Kernel virtual keyboard (issue #7) is complete with November 7 QEMU
 evidence. The character-device implementation (issue #8) has passed the
 November 17 QEMU runtime checks; see
-[character-device contract](https://github.com/Rishabh-1803/aeld-final-project/blob/main/docs/character-device.md)
-and [acceptance evidence](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
+[character-device contract](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/character-device.md)
+and [acceptance evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
 Earlier dated tables above are historical snapshots.
 
 The owner confirmed on November 17 that power execution and shutdown
@@ -226,14 +226,14 @@ keep execution disabled. The Zebronics mouse is available; Raspberry Pi 4
 will be borrowed for a limited test session after QEMU acceptance.
 Daemon and HUD now have November 17 QEMU acceptance evidence. QEMU integration is accepted; physical validation and final demonstration remain pending. Card writing is deferred until the hardware session.
 
-See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/aeld-final-project/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
+See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
 
 Integrated overflow/recovery and teardown pressure passed on November 17. The physical Pi is an 8 GB borrowed board; hardware tests and card writing remain pending.
 
-Pi image build: all 4,864 tasks passed. Offline artifact verification passed; physical boot is not yet claimed. See the [Pi build report](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/builds/2026-11-17-rpi4-build.md).
+Pi image build: all 4,864 tasks passed. Offline artifact verification passed; physical boot is not yet claimed. See the [Pi build report](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/builds/2026-11-17-rpi4-build.md).
 
-Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
+Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
 
 ## Student Video Demos
 
-- [Rishabh Shah Final Project Video](https://github.com/Rishabh-1803/aeld-final-project/wiki/Rishabh-Shah-Final-Project-Video) — [software video available](https://youtu.be/Uue3DDIS1W8) (2:04, silent recorded-evidence overview); physical hardware demonstration pending.
+- [Rishabh Shah Final Project Video](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Rishabh-Shah-Final-Project-Video) — [software video available](https://youtu.be/Uue3DDIS1W8) (2:04, silent recorded-evidence overview); physical hardware demonstration pending.

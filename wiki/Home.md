@@ -6,9 +6,9 @@ An embedded Linux project that turns a three-button mouse into a Morse-code keyb
 
 - [Project Overview](Project-Overview)
 - [Project Schedule](Project-Schedule)
-- [Issue Tracker](https://github.com/Rishabh-1803/aeld-final-project/issues)
+- [Issue Tracker](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
 ## Source Code
 
-- [MorseMouse GitHub repository](https://github.com/Rishabh-1803/aeld-final-project)
-- [Issue tracker](https://github.com/Rishabh-1803/aeld-final-project/issues)
+- [MorseMouse GitHub repository](https://github.com/Rishabh-1803/Morse-Mouse)
+- [Issue tracker](https://github.com/Rishabh-1803/Morse-Mouse/issues)

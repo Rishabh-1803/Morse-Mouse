@@ -234,4 +234,4 @@ device_add usb-tablet,bus=usb-bus.0,port=1,id=morse-tablet-replug1
 
 The 5 November 2026 runtime acceptance verified automatic handler binding, all three button press/release callbacks, exclusive grab and restoration, Linux HID unbind/rebind, and genuine QEMU USB hot-unplug/hot-replug. The keyboard remained connected during tablet removal. The module stayed loaded through the USB remove/re-add sequence and automatically bound to the newly enumerated tablet input device.
 
-See [QEMU kernel input-handler runtime evidence](../evidence/input/2026-11-05-qemu-kernel-input-handler.md) and [commit `ed88aa9`](https://github.com/Rishabh-1803/aeld-final-project/commit/ed88aa9).
+See [QEMU kernel input-handler runtime evidence](../evidence/input/2026-11-05-qemu-kernel-input-handler.md) and [commit `ed88aa9`](https://github.com/Rishabh-1803/Morse-Mouse/commit/ed88aa9).

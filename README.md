@@ -2,15 +2,15 @@
 
 **A Yocto-based Embedded Linux project that turns a three-button mouse into a Morse-code keyboard.**
 
-[![Build System](https://img.shields.io/badge/Build%20System-Yocto%20%2F%20Poky-blue)](https://www.yoctoproject.org/) [![Development Target](https://img.shields.io/badge/Development-QEMU%20ARM64-green)](https://www.qemu.org/) [![Sprint 1](https://img.shields.io/badge/Coursera-Sprint%201%20submitted-success)](https://github.com/Rishabh-1803/aeld-final-project/tree/coursera-sprint-1) [![Project Issues](https://img.shields.io/badge/Tracking-GitHub%20Issues-purple)](https://github.com/Rishabh-1803/aeld-final-project/issues)
+[![Build System](https://img.shields.io/badge/Build%20System-Yocto%20%2F%20Poky-blue)](https://www.yoctoproject.org/) [![Development Target](https://img.shields.io/badge/Development-QEMU%20ARM64-green)](https://www.qemu.org/) [![Sprint 1](https://img.shields.io/badge/Coursera-Sprint%201%20submitted-success)](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-1) [![Project Issues](https://img.shields.io/badge/Tracking-GitHub%20Issues-purple)](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
 **Student:** Rishabh Shah · **Course:** Advanced Embedded Linux Development · **Project type:** Individual
 
 | Documentation | Link |
 |---|---|
-| Project Overview (course wiki) | [Open Project Overview](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Overview) |
-| Project Schedule (course wiki) | [Open Project Schedule](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Schedule) |
-| GitHub Issues | [Open issue tracker](https://github.com/Rishabh-1803/aeld-final-project/issues) |
+| Project Overview (course wiki) | [Open Project Overview](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Overview) |
+| Project Schedule (course wiki) | [Open Project Schedule](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule) |
+| GitHub Issues | [Open issue tracker](https://github.com/Rishabh-1803/Morse-Mouse/issues) |
 | Architecture and project status | [`docs/architecture.md`](docs/architecture.md) · [`docs/project-status.md`](docs/project-status.md) |
 | Build instructions | [`docs/build-qemuarm64.md`](docs/build-qemuarm64.md) |
 | Source pins | [`manifest/source-pins.md`](manifest/source-pins.md) |
@@ -74,7 +74,7 @@ QEMU is the current development and validation target. Raspberry Pi 4 and the ph
 | Raspberry Pi production/development images | Built; offline image checks passed |
 | Physical Pi/receiver validation | Pending; card writing deferred |
 
-Sprint 1 snapshot: [`coursera-sprint-1`](https://github.com/Rishabh-1803/aeld-final-project/tree/coursera-sprint-1). The tag is a frozen submission boundary, not a claim that later Sprint 2 work is complete.
+Sprint 1 snapshot: [`coursera-sprint-1`](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-1). The tag is a frozen submission boundary, not a claim that later Sprint 2 work is complete.
 
 ## 5. Repository Layout
 
@@ -114,11 +114,11 @@ bitbake core-image-morse-dev
 
 ## 8. Course Submission Links
 
-- [Project Overview Wiki Page](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Overview)
-- [Project Schedule Wiki Page](https://github.com/Rishabh-1803/aeld-final-project/wiki/Project-Schedule)
-- [Sprint 1 submission tag](https://github.com/Rishabh-1803/aeld-final-project/tree/coursera-sprint-1)
-- [Sprint 2 issues](https://github.com/Rishabh-1803/aeld-final-project/issues?q=is%3Aissue+label%3Asprint-2)
-- [All project issues](https://github.com/Rishabh-1803/aeld-final-project/issues)
+- [Project Overview Wiki Page](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Overview)
+- [Project Schedule Wiki Page](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule)
+- [Sprint 1 submission tag](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-1)
+- [Sprint 2 issues](https://github.com/Rishabh-1803/Morse-Mouse/issues?q=is%3Aissue+label%3Asprint-2)
+- [All project issues](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
 
 ## Verified continuation checkpoint — 17 November 2026
@@ -126,8 +126,8 @@ bitbake core-image-morse-dev
 Kernel virtual keyboard (issue #7) is complete with November 7 QEMU
 evidence. The character-device implementation (issue #8) has passed the
 November 17 QEMU runtime checks; see
-[character-device contract](https://github.com/Rishabh-1803/aeld-final-project/blob/main/docs/character-device.md)
-and [acceptance evidence](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
+[character-device contract](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/character-device.md)
+and [acceptance evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
 Earlier dated tables above are historical snapshots.
 
 The owner confirmed on November 17 that power execution and shutdown
@@ -136,14 +136,14 @@ keep execution disabled. The Zebronics mouse is available; Raspberry Pi 4
 will be borrowed for a limited test session after QEMU acceptance.
 Daemon and HUD now have November 17 QEMU acceptance evidence. QEMU integration is accepted; physical validation and final demonstration remain pending.
 
-See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/aeld-final-project/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
+See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
 
 Physical session: [checklist](docs/physical-test-session.md). Final demonstration: [recording/submission plan](docs/final-demo-plan.md).
 
 [Pi image build and offline verification](evidence/builds/2026-11-17-rpi4-build.md) · [Local Wi-Fi/SSH setup](docs/local-test-access.md). The provisioned SD image is kept local because it contains the private network profile.
 
-Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
+Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
 
 ## Software demonstration video
 
-[Watch the 2:04 silent software overview](https://youtu.be/Uue3DDIS1W8) · [Video outline, challenges and lessons](https://github.com/Rishabh-1803/aeld-final-project/wiki/Rishabh-Shah-Final-Project-Video). The video uses actual recorded WSL/QEMU output and repository screenshots. Physical Pi/receiver validation and a later hardware demonstration remain pending.
+[Watch the 2:04 silent software overview](https://youtu.be/Uue3DDIS1W8) · [Video outline, challenges and lessons](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Rishabh-Shah-Final-Project-Video). The video uses actual recorded WSL/QEMU output and repository screenshots. Physical Pi/receiver validation and a later hardware demonstration remain pending.

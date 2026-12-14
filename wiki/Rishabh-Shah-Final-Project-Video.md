@@ -49,7 +49,7 @@ The current video is silent and covers the software lessons above. Physical-sess
 
 ## Evidence and source
 
-- [Source repository](https://github.com/Rishabh-1803/aeld-final-project)
+- [Source repository](https://github.com/Rishabh-1803/Morse-Mouse)
 - [Project Overview](Project-Overview)
-- [Owner laptop review](https://github.com/Rishabh-1803/aeld-final-project/blob/main/evidence/input/2026-11-17-owner-review.md)
-- [Recording plan](https://github.com/Rishabh-1803/aeld-final-project/blob/main/docs/final-demo-plan.md)
+- [Owner laptop review](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md)
+- [Recording plan](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/final-demo-plan.md)
