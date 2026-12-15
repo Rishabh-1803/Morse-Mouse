@@ -8,6 +8,7 @@
 
 | Documentation | Link |
 |---|---|
+| Download v0.4.0 | [QEMU ARM64 and Raspberry Pi 4 images](https://github.com/Rishabh-1803/Morse-Mouse/releases/tag/v0.4.0) · [Quick start and verification](docs/release-v0.4.0.md) |
 | Continue development | [Working guide](AGENTS.md) · [Current status](docs/project-status.md) · [Pi session](docs/physical-test-session.md) |
 | Project Overview (course wiki) | [Open Project Overview](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Overview) |
 | Project Schedule (course wiki) | [Open Project Schedule](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule) |
@@ -124,6 +125,10 @@ bitbake core-image-morse-dev
 - [Sprint 2 issues](https://github.com/Rishabh-1803/Morse-Mouse/issues?q=is%3Aissue+label%3Asprint-2)
 - [All project issues](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
+
+## Download and run
+
+[**MorseMouse v0.4.0**](https://github.com/Rishabh-1803/Morse-Mouse/releases/tag/v0.4.0) provides a QEMU ARM64 bundle with a terminal launcher and a separate Raspberry Pi 4 disk image. See the [quick start](docs/release-v0.4.0.md) for checksums, login and the six monitor commands that produce A. The Pi build has offline checks only. Both downloads are for local development, with a passwordless root console, no SSH server and no personal network settings.
 
 ## Hardware handoff
 

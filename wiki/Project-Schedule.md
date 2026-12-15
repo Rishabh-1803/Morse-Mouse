@@ -213,4 +213,4 @@ A tag is a frozen source snapshot. Do not move a previously submitted tag to a l
 - [Software overview and outline](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Rishabh-Shah-Final-Project-Video)
 - [Hardware results sheet](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/final-session-results.md)
 
-The software overview is available. The hardware demonstration and release remain pending. Power gestures and execution are deferred.
+The software overview and [v0.4.0 development images](https://github.com/Rishabh-1803/Morse-Mouse/releases/tag/v0.4.0) are available. The physical demonstration and final hardware release remain pending. Power gestures and execution are deferred.

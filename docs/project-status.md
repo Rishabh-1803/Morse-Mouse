@@ -4,6 +4,10 @@
 
 [Working guide](../AGENTS.md) · [Pi session commands](physical-test-session.md) · [Results sheet](final-session-results.md) · [Live project board](https://github.com/users/Rishabh-1803/projects/2/views/1)
 
+## Downloadable milestone
+
+[Version 0.4.0](https://github.com/Rishabh-1803/Morse-Mouse/releases/tag/v0.4.0) includes a QEMU ARM64 bundle and an offline-checked Pi 4 build. These public development images omit personal provisioning and SSH. See the [quick start](release-v0.4.0.md). The owner’s Wi-Fi and SSH session uses the separate local image below. The two Pi image hashes are intentionally different.
+
 ## What works so far
 
 | Area | Evidence |
@@ -24,6 +28,6 @@ The [repository](https://github.com/Rishabh-1803/Morse-Mouse) was previously nam
 1. [#2 · Receiver](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) — Identify and verify the microSD write, boot the board, inspect USB and HID information, check real button events, selection, reversible grab and hotplug. Compare with QEMU and commit sanitized evidence.
 2. [#11 · Integration](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) — Phase A passed. For Phase B verify Wi-Fi and key-only SSH, local `Aa1!` entry, cancellation, recovery, driver lifecycle, diagnostics and HUD. Record actual results, fix failures and repeat affected tests. Capture the [hardware demonstration](final-demo-plan.md) before returning the board.
 3. [#12 · Documentation and demo](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) — Publish the hardware evidence and real demo link, update the README, overview, schedule, issue checklists and board. Check public links while signed out. Keep the earlier software demo clearly labeled. The owner handles external video uploads.
-4. Follow [the completion checklist](submission-readiness.md) before creating `coursera-sprint-3` and a GitHub release at the accepted commit. Keep images with private provisioning off GitHub. A course receipt or grade is separate from hardware acceptance.
+4. Follow [the completion checklist](submission-readiness.md) before creating `coursera-sprint-3` and a final GitHub release at the accepted commit. Keep images with private provisioning off GitHub. A course receipt or grade is separate from hardware acceptance.
 
 Power gestures and shutdown execution are deferred. The daemon must stay disabled for power actions. Revisit scope with the owner separately after submission. No gesture has been agreed.

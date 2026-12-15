@@ -4,6 +4,8 @@
 
 Use the [results sheet and character card](final-session-results.md) as the log index. The [Windows mouse check](../evidence/hardware/2026-11-18-windows-mouse.md) provides candidate USB IDs `3151:1020`. Confirm the actual Linux device before changing its grab state.
 
+The steps below use the owner's private test build. The [public release](release-v0.4.0.md) has its own checksums and a local console only. It has no configured Wi-Fi profile or SSH server.
+
 ## 1. Prepare on the laptop
 
 From the existing WSL project root, with local provisioning already in place, run these one at a time. Stop on any error.

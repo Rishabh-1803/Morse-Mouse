@@ -23,6 +23,10 @@ Skip the Git commands in a source archive. Preserve local edits. On an existing 
 - `meta-morse-mouse/` packages the project. Use separate `build-qemu` and `build-rpi` trees. Never install a QEMU kernel module on the Pi. Run `tests/qemu_*.py` one at a time from the root after building the matching development image. Check `build-qemu/test-results/` for skips, failures and kernel diagnostics. Some runners only save transcripts. The SSH runner also needs local provisioning.
 - The Pi image uses a narrow receiver selector with grabbing off. Confirm Linux IDs and capabilities before enabling a temporary grab. Keep a separate keyboard available.
 
+## Downloadable milestone
+
+[v0.4.0](docs/release-v0.4.0.md) is a software milestone. Preserve the tag and downloads. Public images come from clean build directories with `config/public-release.conf`. The private provisioned image in `build-rpi/image-verification/` is for the owner's session only. Use the public packaging checks and run `tests/public_qemu_smoke.py` against the extracted QEMU bundle for future releases.
+
 ## Evidence and completion
 
 1. Protect ignored build trees, network data, keys, generated archives and provisioned images. Keep raw captures local. Commit reviewed, redacted evidence only. Never infer board behavior from Windows, QEMU or an offline image.

@@ -9,6 +9,8 @@
 - Public overview/schedule and sprint assignments prepared; saved view grouped by Sprint.
 - Hardware procedure, results sheet and five-minute recording outline prepared.
 
+[v0.4.0](release-v0.4.0.md) is a downloadable software milestone. The final hardware tag and release still depend on the following checks.
+
 ## Completion gates
 
 1. Complete [physical results sheet](final-session-results.md), resolve failures,
