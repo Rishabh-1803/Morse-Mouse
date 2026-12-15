@@ -95,7 +95,7 @@ The reference decoder and FSM tests cover:
 13. All 95 printable ASCII characters map uniquely.
 14. QEMU results and physical Zebronics results are recorded separately.
 
-The independent FSM test executable reports 37 passing checks. The reference decoder and keymap test suites also pass.
+The current FSM test executable reports 52 passing checks. The shared vector suite covers 58 cases. The reference decoder and keymap test suites also pass.
 
 ## 6. Hardware-validation boundary
 

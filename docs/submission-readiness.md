@@ -4,7 +4,7 @@
 
 - QEMU integration accepted with committed evidence.
 - Owner laptop review passed; its skipped read-pointer case is explicitly recorded.
-- Pi production/development images built and offline-verified.
+- Both Pi images built. Use the [December 15 development image](../evidence/builds/2026-12-15-rpi4-build.md) for the session. The November image lacks Wi-Fi support.
 - Local Wi-Fi/key-only SSH preparation exists; real connectivity untested.
 - Public overview/schedule and sprint assignments prepared; saved view grouped by Sprint.
 - Hardware procedure, results sheet and five-minute recording outline prepared.
@@ -14,7 +14,7 @@
 1. Complete [physical results sheet](final-session-results.md), resolve failures,
    commit sanitized evidence, and then close #2 and #11.
 2. Record the actual demonstration using [the recording plan](final-demo-plan.md).
-   Confirm audio, readable text and runtime; obtain the actual public video URL.
+   Confirm readable text, runtime and any intended audio. Obtain the actual hardware video URL from the owner.
 3. Update README/wiki/issue #12 with that URL and actual hardware conclusions.
 4. Check the enrolled Coursera assignment page for its precise rubric, submission
    fields, permitted video hosting and deadline. The signed-in requirements and fields are now recorded in
@@ -25,7 +25,7 @@
    GitHub release with tested features, evidence links, limitations and artifact
    checksums. Preserve earlier submitted tags. Do not upload the locally provisioned
    SD image, network configuration or private keys; public images must be clean.
-7. Enter the actual submission links in Coursera and retain the submission receipt.
+7. The learner handles any remaining Coursera submission, acknowledgement and peer review. Check for an existing receipt before considering further course work.
 
 ## Recording talking points
 
@@ -37,7 +37,7 @@ lessons that match the evidence and personal experience. Finish with source
 and evidence links and the deferred power feature. This is an outline, not a
 claim that a physical demonstration has already been recorded.
 
-The hardware session date, physical results, physical demo and submission receipt remain pending. The silent software overview is available at https://youtu.be/Uue3DDIS1W8; its outline and limitations are in the student video wiki. A final tag/release is deliberately not created yet.
+Physical results and a hardware demo are pending. Course receipt and grading status are unverified here. The silent software overview is available at https://youtu.be/Uue3DDIS1W8; its outline and limitations are in the student video wiki. A final tag/release is deliberately not created yet.
 
 The owner confirmed on November 18 that displayed Coursera dates change. Treat them as informational and recheck at submission; do not change the repository sprint calendar to match them.
 

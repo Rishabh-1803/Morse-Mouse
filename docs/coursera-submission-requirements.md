@@ -27,7 +27,7 @@ Student Video Demos section of the overview. Individual video maximum: five
 minutes. Google Drive, YouTube or another video-sharing service is permitted;
 reviewers must be able to access it with the link.
 
-The page and outline are now prepared; recording/public URL remain pending.
+The [software video](https://youtu.be/Uue3DDIS1W8) and outline were published on November 29. The later physical demonstration remains pending. Course submission and grading are separate from the project evidence.
 
 ## Displayed dates and remaining review
 

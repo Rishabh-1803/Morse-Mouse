@@ -20,7 +20,7 @@ A [2:04 silent software overview](https://youtu.be/Uue3DDIS1W8) is available, us
 - [x] Record the software evidence overview and obtain its actual video URL.
 - [ ] Record the later physical demonstration after hardware acceptance.
 - [x] Add the software video URL to README/wiki and issue #12.
-- [ ] Confirm any required course-specific submission fields in the course UI.
+- [x] Record the observed Coursera submission fields in the [course notes](coursera-submission-requirements.md).
 - [ ] Create the final Sprint 3 tag only after hardware/demo/documentation pass.
 
 The course master record and original assignment attachments were not present

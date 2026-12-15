@@ -8,6 +8,7 @@
 
 | Documentation | Link |
 |---|---|
+| Continue development | [Working guide](AGENTS.md) · [Current status](docs/project-status.md) · [Pi session](docs/physical-test-session.md) |
 | Project Overview (course wiki) | [Open Project Overview](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Overview) |
 | Project Schedule (course wiki) | [Open Project Schedule](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Project-Schedule) |
 | GitHub Issues | [Open issue tracker](https://github.com/Rishabh-1803/Morse-Mouse/issues) |
@@ -47,7 +48,7 @@ flowchart LR
     QEMU --> Q
 ```
 
-QEMU is the current development and validation target. Raspberry Pi 4 and the physical receiver are the planned final hardware target and remain gated by QEMU integration acceptance.
+QEMU integration passed. The next milestone is physical validation on a Raspberry Pi 4 with the Zebronics receiver.
 
 ## 3. Target Build System and Hardware
 
@@ -74,7 +75,7 @@ QEMU is the current development and validation target. Raspberry Pi 4 and the ph
 | Raspberry Pi production/development images | Built; offline image checks passed |
 | Physical Pi/receiver validation | Pending; card writing deferred |
 
-Sprint 1 snapshot: [`coursera-sprint-1`](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-1). The tag is a frozen submission boundary, not a claim that later Sprint 2 work is complete.
+Frozen snapshots include [Sprint 1](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-1) and [Sprint 2](https://github.com/Rishabh-1803/Morse-Mouse/tree/coursera-sprint-2). Use `main` for current work.
 
 ## 5. Repository Layout
 
@@ -83,10 +84,13 @@ meta-morse-mouse/   Project Yocto layer, recipes and image configuration
 driver/             Kernel input handler and generated kernel Morse map
 tools/              Reference decoder, shared FSM, keymap and host tests
 config/             Authoritative Morse mapping
-tests/              Shared FSM vectors and validators
+userspace/          Diagnostic daemon, HUD and stress utility
+include/            Character-device ABI
+tests/              Shared FSM vectors, validators and QEMU tests
 docs/               Architecture, grammar, build and project status
 manifest/           Pinned upstream layer/source revisions
-evidence/            Build, boot and QEMU test reports
+evidence/           Build, boot, QEMU and hardware reports
+wiki/               Sources for the published wiki
 ```
 
 ## 6. Build and Test
@@ -109,7 +113,7 @@ bitbake core-image-morse-dev
 
 - The current Morse grammar is explicit-commit and button-identity based; it is not a timed Morse-gap decoder.
 - QEMU validation is not evidence of physical receiver compatibility.
-- The final Raspberry Pi 4 and Zebronics hardware stage starts only after the QEMU integration gate.
+- The Raspberry Pi 4 and Zebronics stage needs a verified microSD write, a physical boot and on-board tests.
 - Daemon/HUD have QEMU acceptance evidence. Physical text entry and the final demonstration remain pending; power execution is deferred.
 
 ## 8. Course Submission Links
@@ -121,28 +125,9 @@ bitbake core-image-morse-dev
 - [All project issues](https://github.com/Rishabh-1803/Morse-Mouse/issues)
 
 
-## Verified continuation checkpoint — 17 November 2026
+## Hardware handoff
 
-Kernel virtual keyboard (issue #7) is complete with November 7 QEMU
-evidence. The character-device implementation (issue #8) has passed the
-November 17 QEMU runtime checks; see
-[character-device contract](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/character-device.md)
-and [acceptance evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
-Earlier dated tables above are historical snapshots.
-
-The owner confirmed on November 17 that power execution and shutdown
-gestures are deferred until after the final submission. The daemon must
-keep execution disabled. The Zebronics mouse is available; Raspberry Pi 4
-will be borrowed for a limited test session after QEMU acceptance.
-Daemon and HUD now have November 17 QEMU acceptance evidence. QEMU integration is accepted; physical validation and final demonstration remain pending.
-
-See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
-
-Physical session: [checklist](docs/physical-test-session.md). Final demonstration: [recording/submission plan](docs/final-demo-plan.md).
-
-[Pi image build and offline verification](evidence/builds/2026-11-17-rpi4-build.md) · [Local Wi-Fi/SSH setup](docs/local-test-access.md). The provisioned SD image is kept local because it contains the private network profile.
-
-Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
+Use the [current Pi session plan](docs/physical-test-session.md) and [results sheet](docs/final-session-results.md). The November 17 image lacks the Pi Wi-Fi modules and firmware. Use the corrected build listed in [project status](docs/project-status.md). Keep locally provisioned images private.
 
 ## Software demonstration video
 

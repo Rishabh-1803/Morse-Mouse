@@ -4,7 +4,9 @@ Public builds default to MORSE_ENABLE_TEST_ACCESS=0. Credentials and client
 private keys are never part of the source repository. The owner's local build
 has this option enabled for the borrowed-board session.
 
-## Reproduce local provisioning
+The current laptop already has a provisioned build. Run only `python3 tools/provision_test_access.py --check` to verify it. Use the [December 15 WIC](../evidence/builds/2026-12-15-rpi-image-verification.json) or a verified successor. The November image lacks Wi-Fi components.
+
+## Reproduce local provisioning on a fresh build
 
 Initialize build-rpi with the pinned BSP and project layers, then run:
 

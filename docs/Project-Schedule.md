@@ -16,14 +16,14 @@
 | Sprint | Dates | Goals | Status |
 |---|---|---|---|
 | Sprint 1 | 2–15 November 2026 | Yocto/QEMU baseline, approved Morse grammar, reference decoder and userspace keyboard proof of concept | **Complete** |
-| Sprint 2 | 16–29 November 2026 | Kernel input handler, kernel FSM, virtual keyboard and versioned character-device interface | **In progress / implementation ahead of sprint start** |
-| Sprint 3 | 30 November–13 December 2026 | Daemon, guarded power policy, telemetry/HUD, full integration, recovery, documentation and final demonstration | **In progress** |
+| Sprint 2 | 16–29 November 2026 | Kernel input handler, kernel FSM, virtual keyboard and versioned character-device interface | **Complete** |
+| Sprint 3 | 30 November–13 December 2026 | Daemon, read-only HUD, integration, recovery, physical testing and final demonstration | **In progress** |
 
-Sprint dates follow the project plan. Issue status below reflects the current GitHub issue tracker; completed Sprint 2 work was accepted ahead of the formal Sprint 2 date.
+Sprint dates follow the project plan. The issue and board snapshot below was checked on 15 December 2026. The planned dates are unchanged. The Raspberry Pi session is pending.
 
 ## GitHub Project Board Layout
 
-Create a GitHub Projects V2 project named **MorseMouse** and add a table view named **Project-Schedule**. Configure the view to match the course example, with the following columns and sprint grouping:
+The [Project-Schedule table](https://github.com/users/Rishabh-1803/projects/2/views/1) groups the twelve issues by sprint.
 
 | Board field | Type / configuration |
 |---|---|
@@ -32,7 +32,7 @@ Create a GitHub Projects V2 project named **MorseMouse** and add a table view na
 | Assignees | Built-in assignees field |
 | Status | Built-in status field: Todo, In Progress, Done |
 | Sprint | Single-select custom field: Sprint 1, Sprint 2, Sprint 3 |
-| Grouping | Group rows by the Sprint field |
+| Grouping | Sprint |
 
 ### Issue-to-board mapping
 
@@ -40,11 +40,12 @@ Create a GitHub Projects V2 project named **MorseMouse** and add a table view na
 |---|---|---|---|
 | Sprint 1 | [#1](https://github.com/Rishabh-1803/Morse-Mouse/issues/1), [#3](https://github.com/Rishabh-1803/Morse-Mouse/issues/3), [#4](https://github.com/Rishabh-1803/Morse-Mouse/issues/4) | Rishabh-1803 | Done |
 | Sprint 2 | [#5](https://github.com/Rishabh-1803/Morse-Mouse/issues/5), [#6](https://github.com/Rishabh-1803/Morse-Mouse/issues/6) | Rishabh-1803 | Done |
-| Sprint 2 | [#7](https://github.com/Rishabh-1803/Morse-Mouse/issues/7) | Rishabh-1803 | In Progress |
-| Sprint 2 | [#8](https://github.com/Rishabh-1803/Morse-Mouse/issues/8) | Rishabh-1803 | Todo |
-| Sprint 3 | [#2](https://github.com/Rishabh-1803/Morse-Mouse/issues/2), [#9](https://github.com/Rishabh-1803/Morse-Mouse/issues/9), [#10](https://github.com/Rishabh-1803/Morse-Mouse/issues/10), [#11](https://github.com/Rishabh-1803/Morse-Mouse/issues/11), [#12](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) | Rishabh-1803 | Todo (issue #2 remains hardware-gated) |
+| Sprint 2 | [#7](https://github.com/Rishabh-1803/Morse-Mouse/issues/7), [#8](https://github.com/Rishabh-1803/Morse-Mouse/issues/8) | Rishabh-1803 | Done |
+| Sprint 3 | [#9](https://github.com/Rishabh-1803/Morse-Mouse/issues/9), [#10](https://github.com/Rishabh-1803/Morse-Mouse/issues/10) | Rishabh-1803 | Done |
+| Sprint 3 | [#2](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) | Rishabh-1803 | Todo |
+| Sprint 3 | [#11](https://github.com/Rishabh-1803/Morse-Mouse/issues/11), [#12](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) | Rishabh-1803 | In Progress |
 
-All twelve project issues are assigned to Rishabh-1803. The issue-to-sprint mapping above is the intended board configuration; it does not claim that the Projects V2 board has already been created.
+Nine issues are done. #2 covers the physical receiver, #11 covers integration on the board and #12 covers the demo and documentation.
 
 ## Sprint 1 — Platform and Reference Implementation
 
@@ -80,7 +81,7 @@ All twelve project issues are assigned to Rishabh-1803. The issue-to-sprint mapp
 
 ### Student Issues
 
-The following upcoming-sprint issues are assigned to **Rishabh-1803** and have explicit deliverables and Definitions of Done.
+The following criteria were used for the Sprint 2 kernel and diagnostic work.
 
 #### Issue #7 — Implement virtual keyboard event synthesis
 
@@ -188,13 +189,13 @@ Dependencies are linked below. Closed dependencies are historical prerequisites;
 | [#9 Daemon](https://github.com/Rishabh-1803/Morse-Mouse/issues/9) | [#8 UAPI](https://github.com/Rishabh-1803/Morse-Mouse/issues/8) | Closed dependency | Daemon consumes the versioned driver interface. |
 | [#10 HUD](https://github.com/Rishabh-1803/Morse-Mouse/issues/10) | [#8 UAPI](https://github.com/Rishabh-1803/Morse-Mouse/issues/8), [#9 daemon](https://github.com/Rishabh-1803/Morse-Mouse/issues/9) | Closed dependencies | HUD consumes the agreed telemetry exposed by the daemon/driver. |
 | [#11 Phase A — QEMU gate](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) | Issues [#5](https://github.com/Rishabh-1803/Morse-Mouse/issues/5) through [#10](https://github.com/Rishabh-1803/Morse-Mouse/issues/10) | #5–#10 closed | Full QEMU integration requires every kernel/userspace component. |
-| [#2 Physical receiver validation](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) | [#11 Phase A](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) | QEMU gate passed; physical session pending | Do not begin physical receiver acceptance until the QEMU integration gate passes. |
+| [#2 Physical receiver validation](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) | [#11 Phase A](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) | QEMU gate passed; physical session pending | Requires the actual board and receiver. |
 | [#11 Phase B — Raspberry Pi/hardware](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) | #11 Phase A and [#2](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) | QEMU gate passed; physical session pending | Requires accepted QEMU implementation and actual physical hardware evidence. |
-| [#12 Final submission](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) | Issues #1–#11, including the final hardware gate | Several complete; several open | Final docs and demo must describe the actual completed system and evidence. |
+| [#12 Final submission](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) | Issues #1–#11, including the final hardware gate | #2 and #11 open | Final docs and demo must describe the actual completed system and evidence. |
 
 ## Final Hardware Sequencing Rule
 
-Raspberry Pi image build, physical receiver inspection and hardware acceptance are intentionally deferred until **all QEMU-side issues #5–#10 are complete and issue #11 Phase A passes**. QEMU output must never be described as evidence of Zebronics or Raspberry Pi hardware behavior.
+Issues #5–#10 are closed and #11 Phase A passed. The Pi images are built. The [physical session plan](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/physical-test-session.md) covers the card, boot, networking, receiver and integration checks. Only results from the actual board count toward Phase B.
 
 ## Submission Snapshots
 
@@ -206,29 +207,10 @@ Raspberry Pi image build, physical receiver inspection and hardware acceptance a
 
 A tag is a frozen source snapshot. Do not move a previously submitted tag to a later commit.
 
-## Verified continuation checkpoint — 17 November 2026
+## Evidence and next steps
 
-Kernel virtual keyboard (issue #7) is complete with November 7 QEMU
-evidence. The character-device implementation (issue #8) has passed the
-November 17 QEMU runtime checks; see
-[character-device contract](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/character-device.md)
-and [acceptance evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
-Earlier dated tables above are historical snapshots.
+- [Current status and evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/project-status.md)
+- [Software overview and outline](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Rishabh-Shah-Final-Project-Video)
+- [Hardware results sheet](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/final-session-results.md)
 
-The owner confirmed on November 17 that power execution and shutdown
-gestures are deferred until after the final submission. The daemon must
-keep execution disabled. The Zebronics mouse is available; Raspberry Pi 4
-will be borrowed for a limited test session after QEMU acceptance.
-Daemon and HUD now have November 17 QEMU acceptance evidence. QEMU integration is accepted; physical validation and final demonstration remain pending. Card writing is deferred until the hardware session.
-
-See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
-
-Integrated overflow/recovery and teardown pressure passed on November 17. The physical Pi is an 8 GB borrowed board; hardware tests and card writing remain pending.
-
-QEMU Phase A is accepted with the November 17 evidence; Phase B remains pending. The receiver Windows VID/PID is 3151/1020. Linux descriptors and physical input behavior are not yet validated.
-
-Pi image build: all 4,864 tasks passed. Offline artifact verification passed; physical boot is not yet claimed. See the [Pi build report](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/builds/2026-11-17-rpi4-build.md).
-
-The [live Project-Schedule board](https://github.com/users/Rishabh-1803/projects/2) now has a dedicated Sprint field populated for all 12 issues. The enrollment is online Coursera.
-
-Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
+The software overview is available. The hardware demonstration and release remain pending. Power gestures and execution are deferred.

@@ -1,10 +1,10 @@
 # MorseMouse C reference decoder — v0.2
 
-**Status:** Userspace reference prototype with optional Linux virtual-keyboard output. This is not the planned kernel driver.
+**Status:** Userspace reference prototype with optional Linux virtual-keyboard output. The kernel implementation is described in [architecture](architecture.md).
 
 ## Purpose
 
-This small C program reads the authoritative `config/morse_map.csv` and provides a userspace reference for exact Morse-sequence lookup. It is intended to establish mapping and character-boundary behavior before implementing the Linux input handler or kernel state machine.
+This small C program reads the authoritative `config/morse_map.csv` and provides a userspace reference for exact Morse-sequence lookup. It provides a reference for checking the kernel input handler and state machine.
 
 It supports interactive DOT/DASH/COMMIT/RESET testing and Linux evdev mouse input. Its optional `--uinput` mode emits decoded characters through a Linux virtual keyboard. The approved v1 userspace FSM implements button-state tracking, ignored repeats, explicit COMMIT, chord cancellation and release-based lockout/recovery. This remains a userspace reference, not the kernel driver.
 
@@ -66,9 +66,10 @@ The current CSV includes a MorseMouse-specific direct code for ASCII SPACE. That
 
 ## Validation status and next stages
 
-The 95-character map, US QWERTY keymap and independent v1 FSM have passed their host tests. The FSM has 37 passing checks. QEMU integration verified the reference path through evdev and uinput, including chord cancellation and recovery; see [QEMU FSM integration evidence](../evidence/input/2026-11-04-qemu-fsm-integration.md).
+The 95-character map, US QWERTY keymap and independent v1 FSM have passed their host tests. The current FSM has 52 passing checks and 58 shared vectors. QEMU integration verified the reference path through evdev and uinput, including chord cancellation and recovery; see [QEMU FSM integration evidence](../evidence/input/2026-11-04-qemu-fsm-integration.md).
 
-Next, port the approved behavior into the kernel input handler and kernel virtual keyboard, and validate those components in QEMU. Physical Zebronics/Raspberry Pi work is deliberately the final hardware stage.
+The kernel input handler and virtual keyboard have passed QEMU integration. See [current status](project-status.md) for the remaining physical checks.
+
 ## Evdev and virtual keyboard mode
 
 The decoder can read mouse button events from a Linux evdev device.
@@ -77,3 +78,6 @@ Run the decoder using:
 
 ```bash
 ./tools/morse-ref-decoder --map config/morse_map.csv --evdev DEVICE
+```
+
+Replace `DEVICE` with the verified mouse event node. Append `--uinput` only for a separate userspace keyboard test with write access to `/dev/uinput`. Running both keyboard paths on the same input can duplicate output. For Pi acceptance follow the [kernel path](physical-test-session.md).

@@ -1,59 +1,29 @@
-# Project status — 17 November 2026
+# MorseMouse status · 15 December 2026
 
-Sprint 1 is complete and tagged. Issues #5–#8 are complete with QEMU evidence.
-Daemon and read-only HUD implementation and QEMU acceptance are complete;
-GitHub issue updates accompany this checkpoint. Final integration acceptance,
-physical hardware and final demonstration remain outstanding.
+**Next milestone — boot a Raspberry Pi 4 and type with the Zebronics PULSE mouse.** QEMU integration passed. The corrected Pi development image passed offline inspection. The microSD write, boot, wireless connection and physical receiver tests have no recorded results yet.
 
-## Verified implementation
+[Working guide](../AGENTS.md) · [Pi session commands](physical-test-session.md) · [Results sheet](final-session-results.md) · [Live project board](https://github.com/users/Rishabh-1803/projects/2/views/1)
 
-- Yocto Scarthgap 5.0.21; pinned upstream revisions in manifest/source-pins.md.
-- QEMU ARM64 images, reference decoder, 95-character Morse map and keymap.
-- Kernel handler, bounded queue/shared FSM, lifecycle/grab and stress evidence.
-- Kernel virtual keyboard; November 7 event-level evidence.
-- ABI v1 character device; November 17 read/poll/ioctl and overflow evidence.
-- Diagnostic daemon, SysV service and read-only terminal HUD; November 17
-  lifecycle, missing-driver recovery, stale/missing telemetry and negative tests.
-- Host regression: 95 mappings, 52 FSM checks, 58 shared vectors.
+## What works so far
 
-## Remaining gates
+| Area | Evidence |
+|---|---|
+| Software design | The [Linux input handler](architecture.md) converts button events to virtual keyboard input. A bounded worker handles the [explicit-commit grammar](input-grammar.md). The device interface is read-only for diagnostics. |
+| Host | On December 15, `make -C tools test` passed 95 printable ASCII mappings, 52 FSM checks, 58 shared vectors and the generated map check. See the [earlier owner review](../evidence/input/2026-11-17-owner-review.md). |
+| ARM64 QEMU | [Virtual keyboard](../evidence/input/2026-11-07-qemu-kernel-virtual-keyboard.md), [ABI v1](../evidence/input/2026-11-18-qemu-character-device.md), [daemon/HUD](../evidence/input/2026-11-17-qemu-daemon-hud.md), [matching](../evidence/input/2026-11-17-qemu-device-matching.md), [stress and recovery](../evidence/input/2026-11-17-qemu-integrated-stress.md) and [SSH](../evidence/input/2026-11-17-qemu-ssh-access.md) have recorded results. |
+| Physical mouse on Windows | The [owner's checks](../evidence/hardware/2026-11-18-windows-mouse.md) cover buttons, overlap and wheel directions. Windows saw the candidate receiver IDs `3151:1020`. Pi recognition remains untested. |
+| Raspberry Pi build | [December 15 rebuild](../evidence/builds/2026-12-15-rpi4-build.md) and [image hashes](../evidence/builds/2026-12-15-rpi-image-verification.json). Use the development image from this build. The November 17 image lacks required Wi-Fi components. |
+| Public video | The [2:04 software overview](https://youtu.be/Uue3DDIS1W8) shows recorded WSL/QEMU and source screenshots. The [published outline](https://github.com/Rishabh-1803/Morse-Mouse/wiki/Rishabh-Shah-Final-Project-Video) describes its scope. |
 
-1. Issue #11 Phase A is accepted with the integrated service-image stress/recovery
-   evidence. Preserve that software checkpoint while preparing hardware.
-2. Use the built Pi 4 image for the borrowed-board session; write the card and inspect the
-   owner's Zebronics PULSE receiver and validate actual hardware separately.
-3. Complete final documentation, public-link checks, demonstration video and
-   submission evidence. No video URL or hardware result has been invented.
+On December 15, `python3 tests/qemu_character_device.py` ran the five diagnostic self-tests again on the existing QEMU development image. All five returned zero. The empty queue caused one read-pointer check to skip. Four queued-event checks subsequently verified EFAULT without consuming an event. The runner confirmed node removal on unload. The other QEMU results above are from their dated reports.
 
-Power execution and shutdown gestures are deferred until after submission by
-the owner's November 17 decision. No executable power policy is included.
+## Remaining work in order
 
-## Reproduction and evidence
+The [repository](https://github.com/Rishabh-1803/Morse-Mouse) was previously named `aeld-final-project`. Use the current name. The tracker and project table show nine completed issues, including #5–#10. Sprint 1 and 2 tags are frozen. There is no Sprint 3 tag or final release yet.
 
-- [Build instructions](build-qemuarm64.md)
-- [Diagnostic ABI](character-device.md)
-- [Daemon/HUD](daemon-hud.md)
-- [Character-device acceptance](../evidence/input/2026-11-17-qemu-character-device.md)
-- [Daemon/HUD acceptance](../evidence/input/2026-11-17-qemu-daemon-hud.md)
+1. [#2 · Receiver](https://github.com/Rishabh-1803/Morse-Mouse/issues/2) — Identify and verify the microSD write, boot the board, inspect USB and HID information, check real button events, selection, reversible grab and hotplug. Compare with QEMU and commit sanitized evidence.
+2. [#11 · Integration](https://github.com/Rishabh-1803/Morse-Mouse/issues/11) — Phase A passed. For Phase B verify Wi-Fi and key-only SSH, local `Aa1!` entry, cancellation, recovery, driver lifecycle, diagnostics and HUD. Record actual results, fix failures and repeat affected tests. Capture the [hardware demonstration](final-demo-plan.md) before returning the board.
+3. [#12 · Documentation and demo](https://github.com/Rishabh-1803/Morse-Mouse/issues/12) — Publish the hardware evidence and real demo link, update the README, overview, schedule, issue checklists and board. Check public links while signed out. Keep the earlier software demo clearly labeled. The owner handles external video uploads.
+4. Follow [the completion checklist](submission-readiness.md) before creating `coursera-sprint-3` and a GitHub release at the accepted commit. Keep images with private provisioning off GitHub. A course receipt or grade is separate from hardware acceptance.
 
-Build directories and external layers remain outside version control. Physical
-tests must not reuse QEMU kernel modules; build against the Pi's actual kernel.
-
-
-## Raspberry Pi build checkpoint
-
-Production and development Pi 4 images built successfully on November 17
-(4,864 tasks). Offline image checks passed; see the Pi build report. Optional
-Wi-Fi/key-only SSH provisioning is enabled in the local image, with secrets
-excluded from Git. Public/default builds remain credential-free and opt-in
-access is disabled. Card writing and physical tests are deferred by the owner.
-
-VM test runners now use QEMU snapshot disks and keep logs under build-qemu/test-results. The verified SSH regression left the base image SHA-256 unchanged. Both public wiki pages returned HTTP 200 with the expected page titles in an unauthenticated check.
-
-Online Coursera enrollment is confirmed. Status and Sprint assignments are synchronized on the public project board. The saved Project-Schedule table is grouped by Sprint: Sprint 1 (3 items), Sprint 2 (4 items), and Sprint 3 (5 items). The grouping was saved through GitHub and verified after reloading the view and through the GitHub API.
-
-Owner review passed: [review report](../evidence/input/2026-11-17-owner-review.md). See [submission readiness](submission-readiness.md) for the remaining gates and [physical results sheet](final-session-results.md) for the borrowed-board session.
-
-November 18 pre-hardware audit: architecture and video navigation updated; queued-event EFAULT coverage confirmed in five passing diagnostic self-test runs. Physical gates and final recording remain pending. Displayed course dates are informational and will be rechecked at submission.
-
-November 29: [silent software overview video](https://youtu.be/Uue3DDIS1W8) published by the owner, linked with an accurate outline in the student video wiki. Uses recorded software evidence; physical acceptance, final hardware demonstration, final release and course submission remain pending.
+Power gestures and shutdown execution are deferred. The daemon must stay disabled for power actions. Revisit scope with the owner separately after submission. No gesture has been agreed.

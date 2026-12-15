@@ -1,6 +1,6 @@
 # Physical session results sheet
 
-Prepared checklist only. No physical result is recorded yet. Complete this
+Use the [December 15 image report](../evidence/builds/2026-12-15-rpi-image-verification.json) for the current development build. No physical result is recorded yet. Complete this
 sheet from actual observations and save sanitized logs under evidence/hardware/.
 Never include Wi-Fi passwords, private SSH keys or device serial numbers.
 
@@ -13,7 +13,8 @@ card before writing; retain a separate keyboard for recovery.
 | Image written and verified on identified microSD | PENDING | |
 | Pi boot, model, kernel and module match image | PENDING | |
 | Wi-Fi association and SSH connection | PENDING | |
-| Receiver Linux USB/HID identity and capabilities | PENDING | |
+| Receiver Linux USB/HID identity, interfaces, descriptors and capabilities | PENDING | |
+| Wheel behavior compared with QEMU, no extra Morse symbols | PENDING | |
 | Left/right/middle press and release events | PENDING | |
 | Exact receiver selection; unrelated devices unaffected | PENDING | |
 | Character-device self-test; record every skip | PENDING | |
@@ -22,7 +23,8 @@ card before writing; retain a separate keyboard for recovery.
 | Grab enabled only on confirmed receiver; released on unload | PENDING | |
 | Unplug/replug and service/driver recovery | PENDING | |
 | HUD current/missing/stale behavior; no stuck modifiers | PENDING | |
-| Demonstration recorded and public link checked | PENDING | |
+| Physical demonstration recorded and checked before returning board | PENDING | |
+| Physical demo URL checked while signed out | PENDING | |
 | Logs copied; service stopped; normal shutdown | PENDING | |
 
 ## Demonstration character card

@@ -75,9 +75,9 @@ flowchart LR
 - The project layer is `meta-morse-mouse`.
 - The QEMU development image is `core-image-morse-dev`.
 - The current development machine is `MACHINE = "qemuarm64"`.
-- The planned physical build machine is `MACHINE = "raspberrypi4-64"` using the Raspberry Pi BSP layer.
+- The Pi build machine is `MACHINE = "raspberrypi4-64"` using the Raspberry Pi BSP layer.
 
-Pinned source revisions are recorded in [`manifest/source-pins.md`](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/manifest/source-pins.md). The current verified QEMU baseline uses Poky Scarthgap 5.0.21. The QEMU integration gate is complete. Raspberry Pi production and development images are built and offline-verified; physical boot and receiver tests remain pending.
+Pinned source revisions are recorded in [`manifest/source-pins.md`](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/manifest/source-pins.md). The current verified QEMU baseline uses Poky Scarthgap 5.0.21. The QEMU integration gate is complete. Raspberry Pi production and development images are built, and the development image passed offline inspection; physical boot and receiver tests remain pending.
 
 ## Hardware Platform
 
@@ -98,13 +98,13 @@ Pinned source revisions are recorded in [`manifest/source-pins.md`](https://gith
 - **Connection:** Mouse-to-receiver wireless link; receiver-to-Pi USB connection.
 - **Yocto support:** The `meta-raspberrypi` BSP layer provides Raspberry Pi machine configurations, including `raspberrypi4-64`. The project kernel recipe is intended to support both `qemuarm64` and `raspberrypi4-64`.
 
-The course's [Supported Hardware Platforms](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms) page directs Yocto projects to the [course Yocto assignments base wiki](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki). That course wiki includes a [worked Raspberry Pi Yocto image guide](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Build-basic-YOCTO-image-for-RaspberryPi): it describes adding `meta-raspberrypi` and `meta-openembedded` alongside Poky, selecting the appropriate machine, building an image, flashing an SD card and booting the board. The project-specific BSP is the upstream [meta-raspberrypi layer](https://github.com/agherzan/meta-raspberrypi), which provides the `raspberrypi4-64` machine configuration used in the planned physical build.
+The course's [Supported Hardware Platforms](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms) page directs Yocto projects to the [course Yocto assignments base wiki](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki). That course wiki includes a [worked Raspberry Pi Yocto image guide](https://github.com/cu-ecen-aeld/yocto-assignments-base/wiki/Build-basic-YOCTO-image-for-RaspberryPi): it describes adding `meta-raspberrypi` and `meta-openembedded` alongside Poky, selecting the appropriate machine, building an image, flashing an SD card and booting the board. The project-specific BSP is the upstream [meta-raspberrypi layer](https://github.com/agherzan/meta-raspberrypi), which provides the `raspberrypi4-64` machine configuration used in the Pi build.
 
 **Board availability:** A Raspberry Pi 4 is required for the final physical demonstration. An 8 GB board will be borrowed for a limited session; the session date is not fixed. No physical board is claimed as built, booted or tested at this stage.
 
 ### Hardware status boundary
 
-QEMU ARM64 image builds, QEMU input-event tests and kernel-driver tests are the current development evidence. The QEMU gate has passed. Raspberry Pi production and development images have built successfully and passed offline inspection; physical boot, Linux descriptor inspection and real mouse-event validation remain pending. Windows observed receiver VID/PID 3151/1020. QEMU results are not presented as physical-hardware results.
+QEMU ARM64 image builds, QEMU input-event tests and kernel-driver tests are the current development evidence. The QEMU gate has passed. Both Raspberry Pi images built successfully and the development image passed offline inspection; physical boot, Linux descriptor inspection and real mouse-event validation remain pending. Windows observed receiver VID/PID 3151/1020. QEMU results are not presented as physical-hardware results.
 
 ## Open Source Projects Used
 
@@ -211,28 +211,9 @@ The shared project schedule, sprint milestones, assigned student issues, blocker
 
 The schedule page is the source of truth for Sprint 1, Sprint 2 and Sprint 3 tracking.
 
-## Verified continuation checkpoint — 17 November 2026
+## Current checkpoint · 15 December 2026
 
-Kernel virtual keyboard (issue #7) is complete with November 7 QEMU
-evidence. The character-device implementation (issue #8) has passed the
-November 17 QEMU runtime checks; see
-[character-device contract](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/character-device.md)
-and [acceptance evidence](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-qemu-character-device.md).
-Earlier dated tables above are historical snapshots.
-
-The owner confirmed on November 17 that power execution and shutdown
-gestures are deferred until after the final submission. The daemon must
-keep execution disabled. The Zebronics mouse is available; Raspberry Pi 4
-will be borrowed for a limited test session after QEMU acceptance.
-Daemon and HUD now have November 17 QEMU acceptance evidence. QEMU integration is accepted; physical validation and final demonstration remain pending. Card writing is deferred until the hardware session.
-
-See [daemon/HUD usage and policy](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/daemon-hud.md) and November 17 daemon/HUD evidence. Power execution is deferred until after submission.
-
-Integrated overflow/recovery and teardown pressure passed on November 17. The physical Pi is an 8 GB borrowed board; hardware tests and card writing remain pending.
-
-Pi image build: all 4,864 tasks passed. Offline artifact verification passed; physical boot is not yet claimed. See the [Pi build report](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/builds/2026-11-17-rpi4-build.md).
-
-Owner laptop review: [November 17 results](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/input/2026-11-17-owner-review.md). The saved live schedule is grouped by Sprint.
+The [status and evidence index](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/project-status.md) lists the accepted QEMU tests and three open issues. The [December 15 build](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/evidence/builds/2026-12-15-rpi4-build.md) replaces the November image, which lacked Wi-Fi modules and firmware. The new development image passed offline checks. The remaining hardware work starts with a verified microSD write and the [Pi 4 session](https://github.com/Rishabh-1803/Morse-Mouse/blob/main/docs/physical-test-session.md).
 
 ## Student Video Demos
 
