@@ -10,3 +10,6 @@ IMAGE_INSTALL:append = " hid-morse-kbd"
 IMAGE_INSTALL:append = " morsed"
 
 IMAGE_INSTALL:append = " morsed-tests"
+
+# The Pi kernel builds the reference decoder's uinput backend as a module.
+IMAGE_INSTALL:append:raspberrypi4-64 = " kernel-module-uinput"

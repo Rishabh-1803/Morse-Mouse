@@ -1,0 +1,58 @@
+{
+  "artifact": "core-image-morse-dev-raspberrypi4-64.rootfs-20261215123315.wic.bz2",
+  "compressed_bytes": 46114195,
+  "sha256": "dfaead18b04795bb58c03b52a8662276fdedd8423bb5eb5d68f7ea67cdb7d6f1",
+  "image_bytes": 284372992,
+  "image_sha256": "529336e41c470e59bbd489f0c13d5eb9319c8952a5dbe57df5ed37b29bb29a33",
+  "partitions": [
+    {
+      "index": 1,
+      "type": "0xc",
+      "offset": 4194304,
+      "size": 136314880
+    },
+    {
+      "index": 2,
+      "type": "0x83",
+      "offset": 142606336,
+      "size": 141766656
+    }
+  ],
+  "checks": {
+    "/etc/wpa_supplicant/wpa_supplicant-wlan0.conf": "root-owned, mode 0600",
+    "/home/root/.ssh/authorized_keys": "root-owned, mode 0600",
+    "/home/root/.ssh": "root-owned, mode 0700"
+  },
+  "module_arch": "AArch64",
+  "module_vermagic": "6.6.63-v8 SMP preempt mod_unload modversions aarch64",
+  "boot_files": [
+    "kernel8.img",
+    "config.txt",
+    "bcm2711-rpi-4-b.dtb",
+    "start4.elf"
+  ],
+  "boot_arm64": true,
+  "boot_root_partition_consistent": true,
+  "hdmi_login_console": true,
+  "private_profile_matches": true,
+  "key_only_ssh_config": true,
+  "verified_modules": [
+    "hid_morse_kbd",
+    "brcmfmac",
+    "brcmfmac_wcc",
+    "brcmutil",
+    "cfg80211",
+    "rfkill",
+    "ipv6",
+    "uinput"
+  ],
+  "firmware_bytes": {
+    "brcm/brcmfmac43455-sdio.bin": 643651,
+    "brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.txt": 1883,
+    "brcm/brcmfmac43455-sdio.clm_blob": 4733,
+    "regulatory.db": 6348,
+    "regulatory.db.p7s": 1085
+  },
+  "physical_boot_tested": false,
+  "wifi_association_tested": false
+}
